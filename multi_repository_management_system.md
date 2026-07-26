@@ -19,7 +19,7 @@ Managing 400,000+ websites requires **automated consistency**:
 ### A. Repository Purpose Matrix (Non-Negotiable Structure)
 | Repository | Primary Function | Data Domain | Compliance Boundary | Student Action |
 |------------|------------------|-------------|---------------------|---------------|
-| `journey-of-life-core` | Global infrastructure code | None (technical) | EU-wide | Clone FIRST - this is your foundation |
+| `jol-core` | Global infrastructure code | None (technical) | EU-wide | Clone FIRST - this is your foundation |
 | `journey-of-life-master-site` | Country portal templates | Public metadata | Per-country | Branch pattern: `country/[code]/[feature]` |
 | `catholic-digital-ministry` | Church management system | Religious data | Diocese-level | NEVER touch funeral/cemetery code |
 | `funeral-services` | Funeral home platform | Health data | National | Separate from religious data per GDPR |
@@ -39,7 +39,7 @@ Managing 400,000+ websites requires **automated consistency**:
 2. **Add Repositories in Logical Order**:
    - File > Add Folder to Workspace
    - Add in this sequence:
-     1. `journey-of-life-core` (foundation)
+     1. `jol-core` (foundation)
      2. `journey-of-life-master-site` (country portals)
      3. `catholic-digital-ministry` (churches)
      4. `funeral-services` (funeral homes)
@@ -55,7 +55,7 @@ Managing 400,000+ websites requires **automated consistency**:
    ```json
    {
      "folders": [
-       {"path": "journey-of-life-core", "name": "CORE (Global Infrastructure)"},
+       {"path": "jol-core", "name": "CORE (Global Infrastructure)"},
        {"path": "journey-of-life-master-site", "name": "MASTER (Country Portals)"},
        {"path": "catholic-digital-ministry", "name": "CHURCH (Religious Data)"},
        {"path": "funeral-services", "name": "FUNERAL (Health Data)"},
@@ -71,7 +71,7 @@ Managing 400,000+ websites requires **automated consistency**:
          "**/.cache": true
        },
        "eslint.workingDirectories": [
-         {"directory": "journey-of-life-core", "changeProcessCWD": true},
+         {"directory": "jol-core", "changeProcessCWD": true},
          {"directory": "journey-of-life-master-site", "changeProcessCWD": true}
          // ... repeat for all repos
        ]
@@ -117,7 +117,7 @@ graph LR
    - NEVER import funeral templates into church code
    - Validation script (`validate-templates.js`):
      ```javascript
-     // Run in journey-of-life-core
+     // Run in jol-core
      const fs = require('fs');
      const forbidden = ['funeral', 'cemetery'];
      
@@ -131,7 +131,7 @@ graph LR
 2. **Automated Dependency Check** (Add to `.github/workflows/ci.yml`):
    ```yaml
    - name: Verify Template Boundaries
-     run: node journey-of-life-core/scripts/validate-templates.js
+     run: node jol-core/scripts/validate-templates.js
      working-directory: ${{ github.workspace }}
    ```
 
@@ -161,7 +161,7 @@ graph LR
        └── data-processing-records/
    ```
 
-2. Automated notice injection (`journey-of-life-core/scripts/gdpr-inject.js`):
+2. Automated notice injection (`jol-core/scripts/gdpr-inject.js`):
    ```javascript
    module.exports = (countryCode) => {
      const policy = require(`../master-site/compliance/${countryCode}/cookie-policy.json`);
@@ -184,9 +184,9 @@ graph LR
    ```yaml
    commands:
      gdpr-check:
-       run: node journey-of-life-core/scripts/gdpr-validator.js {staged_files}
+       run: node jol-core/scripts/gdpr-validator.js {staged_files}
      template-check:
-       run: node journey-of-life-core/scripts/validate-templates.js
+       run: node jol-core/scripts/validate-templates.js
    ```
 
 3. GDPR Validator (`gdpr-validator.js`):
@@ -240,7 +240,7 @@ graph LR
    - For Lithuanian church data, must ALL processing occur within Lithuania's borders per GDPR Article 3(2), or are EU-wide cloud services acceptable with standard contractual clauses?
 
 2. **Bitrix24 Integration Depth**:
-   - Should the `catholic-digital-ministry` repo contain direct Bitrix24 API calls, or should this be abstracted through `journey-of-life-core`?
+   - Should the `catholic-digital-ministry` repo contain direct Bitrix24 API calls, or should this be abstracted through `jol-core`?
 
 3. **Template Versioning Requirement**:
    - Do you require semantic versioning for templates (e.g., `template-parish@2.1.0`), or will all churches use the latest version?

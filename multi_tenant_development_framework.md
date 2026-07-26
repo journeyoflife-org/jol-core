@@ -6,7 +6,7 @@
 
 ### 1. Repository Template Structure
 Create a standardized filesystem layout for both core and template repositories that enforces consistency while allowing country-specific customization. Provide concrete examples for:
-- journey-of-life-core (global foundation)
+- jol-core (global foundation)
 - template-parish (church subdomain template)
 - template-funeral-service (service template)
 - country-specific repositories (e.g., lt-jol)
@@ -92,7 +92,7 @@ code .
 **Step 2: Initialize workspace structure**
 ```bash
 # Create core repository structure
-mkdir -p journey-of-life-core/{.devcontainer,.github/workflows,src/{components,templates,countries},config,scripts}
+mkdir -p jol-core/{.devcontainer,.github/workflows,src/{components,templates,countries},config,scripts}
 
 # Create template repository examples
 mkdir -p template-parish/{src,pages,styles}
@@ -107,7 +107,7 @@ mkdir -p lt-jol/{src,countries/lt}
 ```json
 {
   "folders": [
-    { "path": "journey-of-life-core" },
+    { "path": "jol-core" },
     { "path": "template-parish" },
     { "path": "template-funeral-service" },
     { "path": "lt-jol" }
@@ -118,7 +118,7 @@ mkdir -p lt-jol/{src,countries/lt}
 ### 2. Using the Optimized Prompt
 
 **Method A: Direct Paste into Copilot Chat**
-1. Open your `journey-of-life-core` repository in VS Code
+1. Open your `jol-core` repository in VS Code
 2. Highlight the root directory files to provide context
 3. Open Copilot Chat (View > Chat)
 4. Paste the entire optimized prompt above
@@ -129,13 +129,13 @@ For specific components, use these precise queries:
 
 ```markdown
 # For repository structure:
-"Show complete filesystem layout for journey-of-life-core with concrete examples of country-specific configuration files for Lithuania (GDPR LT compliant)"
+"Show complete filesystem layout for jol-core with concrete examples of country-specific configuration files for Lithuania (GDPR LT compliant)"
 
 # For GitHub Actions:
 "Provide annotated GitHub Actions workflow for PR preview deployments that includes Lithuanian language checks and GDPR compliance verification"
 
 # For devcontainer:
-"Create devcontainer.json for journey-of-life-core that includes Node.js 18, Astro, and Lithuanian language tools with proper security context"
+"Create devcontainer.json for jol-core that includes Node.js 18, Astro, and Lithuanian language tools with proper security context"
 ```
 
 ### 3. Implementing Generated Solutions
@@ -205,8 +205,8 @@ jobs:
 
 1. **Setup Environment**
 ```bash
-git clone https://github.com/JourneyOfLife-EU/journey-of-life-core.git
-cd journey-of-life-core
+git clone https://github.com/journeyoflife-org/jol-core.git
+cd jol-core
 code . --reuse-window
 ```
 
